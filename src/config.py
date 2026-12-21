@@ -38,6 +38,9 @@ CATEGORIAS = {
 # --- Tipos de cambio (API pública Frankfurter, base USD)
 API_URL = "https://api.frankfurter.dev/v1/{desde}..{hasta}?base=USD&symbols={monedas}"
 API_TIMEOUT = 20
+# False: los meses ya guardados en referencia/tasas_cambio.json no se vuelven a pedir
+# (un mes cerrado no cambia). True: se vuelve a pedir todo a la API.
+REFRESCAR_TASAS = False
 
 
 def api_simulada_caida():

@@ -83,7 +83,7 @@ def paso_ventas(con, corrida):
                  "subcategoria_producto"], "Ventas")
     df = raw.copy()
     notas = []
-    conocidas = set(TABLAS["ventas"]) | {"fila", "ubicacion_cliente"}
+    conocidas = set(TABLAS["ventas"]) | {"fila", "ubicacion_cliente", "ubicacion_tienda"}
     nuevas = [c for c in df.columns if c not in conocidas]
     if nuevas:
         notas.append(f"Columnas nuevas no usadas: {nuevas}")

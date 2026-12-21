@@ -1,5 +1,6 @@
 """Tipo de cambio USD -> moneda local: el ÚLTIMO dato disponible de cada mes (API Frankfurter).
-Si la API no responde se usa la copia guardada en referencia/tasas_cambio.json."""
+Los meses ya descargados se guardan en referencia/tasas_cambio.json y no se vuelven a pedir
+(un mes cerrado no cambia). Si la API no responde se usa esa copia."""
 import json
 import urllib.request
 
@@ -44,6 +45,9 @@ def obtener_tasas(meses):
     resultado, desde_copia, sin_dato = {}, [], []
     api_viva = True
     for mes in meses:
+        if mes in copia and not config.REFRESCAR_TASAS:
+            resultado[mes] = {**copia[mes], "origen": "copia local"}
+            continue
         if api_viva:
             try:
                 resultado[mes] = {**tasa_del_mes(mes), "origen": "api"}
