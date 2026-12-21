@@ -1,11 +1,6 @@
 import pandas as pd
 
-# Todas las formas de escribir cada país (ya sin tildes, en minúscula) -> nombre único
-PAISES = {
-    "mexico": "México",
-    "brasil": "Brasil", "brazil": "Brasil",
-    "italia": "Italia", "italy": "Italia",
-}
+from src.config import PAISES  # noqa: F401  (se sigue pudiendo importar desde acá)
 
 
 def limpiar_texto(serie):
