@@ -1,0 +1,6 @@
+historico/
+incremental_2026-01/
+__pycache__/
+*.pyc
+.venv/
+*.db
